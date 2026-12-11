@@ -1,53 +1,24 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 function Students({ refreshKey, onStudentUpdated }) {
   const [students, setStudents] = useState([]);
   const [editStudent, setEditStudent] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Fetch students from Django API
   useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/api/students/")
-      .then((response) => {
-        setStudents(response.data);
-      })
+    api.get("students/")
+      .then((response) => setStudents(response.data))
       .catch((error) => {
-        console.log("Error fetching students:", error);
+        console.log("Error fetching students:", error.response?.data || error);
       });
   }, [refreshKey]);
 
-  // Edit student
   const handleEdit = (student) => {
     setEditStudent({ ...student });
   };
 
-  // Delete student
-  const handleDelete = (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this student?"
-    );
-
-    if (confirmDelete) {
-      axios
-        .delete(`http://127.0.0.1:8000/api/students/${id}/`)
-        .then(() => {
-          alert("Student deleted successfully!");
-          onStudentUpdated();
-        })
-        .catch((error) => {
-          console.log(
-            "Error deleting student:",
-            error.response?.data || error
-          );
-          alert("Unable to delete student.");
-        });
-    }
-  };
-
-  // Update form values
   const handleChange = (e) => {
     setEditStudent({
       ...editStudent,
@@ -55,30 +26,40 @@ function Students({ refreshKey, onStudentUpdated }) {
     });
   };
 
-  // Update student
-  const handleUpdate = (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
 
-    axios
-      .put(
-        `http://127.0.0.1:8000/api/students/${editStudent.id}/`,
-        editStudent
-      )
-      .then(() => {
-        alert("Student updated successfully!");
-        setEditStudent(null);
-        onStudentUpdated();
-      })
-      .catch((error) => {
-        console.log(
-          "Error updating student:",
-          error.response?.data || error
-        );
-        alert("Unable to update student. Please check the details.");
+    try {
+      await api.put(`students/${editStudent.id}/`, {
+        name: editStudent.name,
+        email: editStudent.email,
+        phone: editStudent.phone,
       });
+
+      alert("Student updated successfully!");
+      setEditStudent(null);
+      onStudentUpdated();
+    } catch (error) {
+      console.log(error.response?.data || error);
+      alert("Unable to update student.");
+    }
   };
 
-  // Search students
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this student?")) {
+      return;
+    }
+
+    try {
+      await api.delete(`students/${id}/`);
+      alert("Student deleted successfully!");
+      onStudentUpdated();
+    } catch (error) {
+      console.log(error.response?.data || error);
+      alert("Unable to delete student.");
+    }
+  };
+
   const filteredStudents = students.filter((student) =>
     student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     student.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -87,9 +68,8 @@ function Students({ refreshKey, onStudentUpdated }) {
 
   return (
     <div className="students-section" id="students">
-      <h2>Students Management</h2>
+      <h2>Student Management</h2>
 
-      {/* Search Student */}
       <input
         type="text"
         placeholder="Search by name, email or phone..."
@@ -98,52 +78,37 @@ function Students({ refreshKey, onStudentUpdated }) {
         className="search-input"
       />
 
-      {/* Edit Student Form */}
       {editStudent && (
-        <div className="edit-student-section">
-          <h3>Edit Student</h3>
+        <form onSubmit={handleUpdate}>
+          <input
+            name="name"
+            value={editStudent.name}
+            onChange={handleChange}
+            required
+          />
 
-          <form onSubmit={handleUpdate}>
-            <input
-              type="text"
-              name="name"
-              placeholder="Student Name"
-              value={editStudent.name}
-              onChange={handleChange}
-              required
-            />
+          <input
+            name="email"
+            type="email"
+            value={editStudent.email}
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              value={editStudent.email}
-              onChange={handleChange}
-              required
-            />
+          <input
+            name="phone"
+            value={editStudent.phone}
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Phone Number"
-              value={editStudent.phone}
-              onChange={handleChange}
-              required
-            />
-
-            <button type="submit">Update Student</button>
-
-            <button
-              type="button"
-              onClick={() => setEditStudent(null)}
-            >
-              Cancel
-            </button>
-          </form>
-        </div>
+          <button type="submit">Save Changes</button>
+          <button type="button" onClick={() => setEditStudent(null)}>
+            Cancel
+          </button>
+        </form>
       )}
 
-      {/* Students Table */}
       <table className="students-table">
         <thead>
           <tr>
@@ -151,7 +116,7 @@ function Students({ refreshKey, onStudentUpdated }) {
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
-            <th>Action</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
@@ -163,16 +128,12 @@ function Students({ refreshKey, onStudentUpdated }) {
                 <td>{student.name}</td>
                 <td>{student.email}</td>
                 <td>{student.phone}</td>
-
                 <td>
                   <button onClick={() => handleEdit(student)}>
                     Edit
                   </button>
 
-                  <button
-                    onClick={() => handleDelete(student.id)}
-                    className="delete-btn"
-                  >
+                  <button onClick={() => handleDelete(student.id)}>
                     Delete
                   </button>
                 </td>
@@ -180,7 +141,7 @@ function Students({ refreshKey, onStudentUpdated }) {
             ))
           ) : (
             <tr>
-              <td colSpan="5">No students found</td>
+              <td colSpan="5">No students found.</td>
             </tr>
           )}
         </tbody>

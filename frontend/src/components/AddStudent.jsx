@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 function AddStudent({ onStudentAdded }) {
   const [student, setStudent] = useState({
@@ -20,26 +20,23 @@ function AddStudent({ onStudentAdded }) {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const name = student.name.trim();
     const email = student.email.trim();
     const phone = student.phone.trim();
 
-    // Validate empty fields
     if (!name || !email || !phone) {
       setError("All fields are required.");
       return;
     }
 
-    // Validate student name
     if (!/^[a-zA-Z ]+$/.test(name)) {
       setError("Name should contain only letters and spaces.");
       return;
     }
 
-    // Validate email
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(email)) {
@@ -47,46 +44,40 @@ function AddStudent({ onStudentAdded }) {
       return;
     }
 
-    // Validate phone number
     if (!/^[0-9]{10}$/.test(phone)) {
       setError("Phone number must contain exactly 10 digits.");
       return;
     }
 
-    // Prepare student data
-    const studentData = {
-      name,
-      email,
-      phone,
-    };
-
-    // Send data to Django API
-    axios
-      .post("http://127.0.0.1:8000/api/students/", studentData)
-      .then(() => {
-        alert("Student added successfully!");
-
-        setStudent({
-          name: "",
-          email: "",
-          phone: "",
-        });
-
-        setError("");
-        onStudentAdded();
-      })
-      .catch((error) => {
-        console.log(
-          "Error adding student:",
-          error.response?.data || error
-        );
-
-        if (error.response?.status === 400) {
-          setError("Invalid details or email already exists.");
-        } else {
-          setError("Unable to add student. Please try again.");
-        }
+    try {
+      await api.post("students/", {
+        name,
+        email,
+        phone,
       });
+
+      alert("Student added successfully!");
+
+      setStudent({
+        name: "",
+        email: "",
+        phone: "",
+      });
+
+      setError("");
+      onStudentAdded();
+    } catch (error) {
+      console.log(error.response?.data || error);
+
+      if (error.response?.status === 400) {
+        setError("Invalid details or email already exists.");
+      } else {
+        setError(
+          error.response?.data?.detail ||
+          "Unable to add student. Please check administrator access."
+        );
+      }
+    }
   };
 
   return (

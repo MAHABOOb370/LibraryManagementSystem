@@ -1,0 +1,169 @@
+
+.mybooks-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.mybooks-navbar {
+  background: #172554;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.mybooks-brand {
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mybooks-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.mybooks-nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.mybooks-username {
+  color: #bfdbfe;
+}
+
+.mybooks-nav-links button {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 9px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mybooks-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.mybooks-heading h1 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.mybooks-heading p {
+  color: #64748b;
+}
+
+.mybooks-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.mybooks-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.mybooks-stat-card h3 {
+  font-size: 30px;
+  color: #1d4ed8;
+  margin: 0 0 8px;
+}
+
+.mybooks-stat-card p {
+  color: #64748b;
+  margin: 0;
+}
+
+/* Borrowed book cards */
+
+.mybooks-page .books-section {
+  width: 100%;
+  margin-top: 35px;
+}
+
+.mybooks-page .books-heading {
+  margin-bottom: 20px;
+}
+
+.mybooks-page .books-heading h2 {
+  color: #172554;
+}
+
+.mybooks-page .mybooks-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.mybooks-status.issued {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.mybooks-status.returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mybooks-return-btn,
+.mybooks-returned-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.mybooks-return-btn {
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.mybooks-return-btn:hover {
+  background: #1d4ed8;
+}
+
+.mybooks-return-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mybooks-returned-btn {
+  background: #dcfce7;
+  color: #166534;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  .mybooks-navbar {
+    flex-direction: column;
+  }
+
+  .mybooks-nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .mybooks-stats {
+    grid-template-columns: 1fr;
+  }
+}

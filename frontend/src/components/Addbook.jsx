@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import axios from "axios";
+import api from "../api";
 
 function AddBook({ onBookAdded }) {
   const [book, setBook] = useState({
@@ -21,28 +21,24 @@ function AddBook({ onBookAdded }) {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Step 1: Remove unnecessary spaces
     const title = book.title.trim();
     const author = book.author.trim();
     const category = book.category.trim();
     const quantity = Number(book.quantity);
 
-    // Step 2: Validate fields
     if (!title || !author || !category || !book.quantity.trim()) {
       setError("All fields are required.");
       return;
     }
 
-    // Step 3: Validate quantity
     if (!Number.isInteger(quantity) || quantity <= 0) {
       setError("Quantity must be a positive whole number.");
       return;
     }
 
-    // Step 4: Prepare data
     const bookData = {
       title,
       author,
@@ -51,26 +47,27 @@ function AddBook({ onBookAdded }) {
       available_quantity: quantity,
     };
 
-    // Step 5: Send data to Django API
-    axios
-      .post("http://127.0.0.1:8000/api/books/", bookData)
-      .then(() => {
-        alert("Book added successfully!");
+    try {
+      await api.post("books/", bookData);
 
-        setBook({
-          title: "",
-          author: "",
-          category: "",
-          quantity: "",
-        });
+      alert("Book added successfully!");
 
-        setError("");
-        onBookAdded();
-      })
-      .catch((error) => {
-        console.log("Error adding book:", error.response?.data || error);
-        setError("Unable to add book. Please check the details.");
+      setBook({
+        title: "",
+        author: "",
+        category: "",
+        quantity: "",
       });
+
+      setError("");
+      onBookAdded();
+    } catch (error) {
+      console.log(error.response?.data || error);
+      setError(
+        error.response?.data?.error ||
+        "Unable to add book. Please check your administrator login."
+      );
+    }
   };
 
   return (

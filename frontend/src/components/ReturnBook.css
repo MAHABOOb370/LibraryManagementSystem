@@ -1,0 +1,130 @@
+
+.return-section {
+  width: 100%;
+  margin-top: 35px;
+}
+
+.return-section > h2 {
+  margin-bottom: 22px;
+  color: #172554;
+}
+
+.return-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.return-book-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.return-book-card:hover {
+  transform: translateY(-4px);
+}
+
+.return-book-cover {
+  height: 190px;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.return-book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.return-cover-placeholder {
+  font-size: 65px;
+  font-weight: bold;
+  color: #64748b;
+}
+
+.return-book-details {
+  padding: 18px;
+}
+
+.return-book-details h3 {
+  color: #172554;
+  margin: 10px 0;
+}
+
+.return-book-details p {
+  font-size: 14px;
+  color: #475569;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.return-book-category {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.return-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.return-status.issued {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.return-status.returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.return-action-btn,
+.returned-action-btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.return-action-btn {
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.return-action-btn:hover {
+  background: #1d4ed8;
+}
+
+.returned-action-btn {
+  background: #dcfce7;
+  color: #166534;
+  cursor: default;
+}
+
+.return-empty {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .return-books-grid {
+    grid-template-columns: 1fr;
+  }
+}

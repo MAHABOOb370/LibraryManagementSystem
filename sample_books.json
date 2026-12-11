@@ -1,0 +1,123 @@
+
+[
+  {
+    "title": "Python Crash Course",
+    "author": "Eric Matthes",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Automate the Boring Stuff with Python",
+    "author": "Al Sweigart",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Learning Python",
+    "author": "Mark Lutz",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Django for APIs",
+    "author": "William S. Vincent",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Two Scoops of Django",
+    "author": "Daniel Roy Greenfeld and Audrey Roy Greenfeld",
+    "category": "Programming",
+    "quantity": 3
+  },
+  {
+    "title": "Learning SQL",
+    "author": "Alan Beaulieu",
+    "category": "Database",
+    "quantity": 3
+  },
+  {
+    "title": "SQL Queries for Mere Mortals",
+    "author": "John L. Viescas and Michael J. Hernandez",
+    "category": "Database",
+    "quantity": 3
+  },
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Ikigai",
+    "author": "Hector Garcia and Francesc Miralles",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Do Epic Shit",
+    "author": "Ankur Warikoo",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Life's Amazing Secrets",
+    "author": "Gaur Gopal Das",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "The Power of Your Subconscious Mind",
+    "author": "Joseph Murphy",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "Mindset",
+    "author": "Carol S. Dweck",
+    "category": "Motivation",
+    "quantity": 3
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "category": "Fiction",
+    "quantity": 3
+  },
+  {
+    "title": "Grandma's Bag of Stories",
+    "author": "Sudha Murty",
+    "category": "Fiction",
+    "quantity": 3
+  }
+]

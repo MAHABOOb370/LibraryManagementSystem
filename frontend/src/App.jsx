@@ -1,160 +1,297 @@
 
-import { useEffect, useState } from "react";
-import axios from "axios";
-import "./App.css";
+import MyBooks from "./pages/MyBooks";
+import StudentsPage from "./pages/StudentsPage";
 
-import Books from "./components/Books";
-import AddBook from "./components/Addbook";
-import Students from "./components/Students";
-import AddStudent from "./components/AddStudent";
-import IssueBook from "./components/IssueBook";
-import ReturnBook from "./components/ReturnBook";
+import { useEffect, useState } from "react";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
+
+import "./App.css";
+import api from "./api";
+
+import Welcome from "./pages/Welcome";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import Catalogue from "./pages/Catalogue";
+import Dashboard from "./pages/Dashboard";
+
+// Protect pages that require login
+function ProtectedRoute({ user, authReady, children }) {
+  if (!authReady) {
+    return <div className="container">Loading LibraryMS...</div>;
+  }
+
+  return user ? children : <Navigate to="/login" replace />;
+}
 
 function App() {
+  const navigate = useNavigate();
+
+  const [user, setUser] = useState(null);
+ const [authReady, setAuthReady] = useState(
+  () => !localStorage.getItem("accessToken")
+);
+  const [refreshKey, setRefreshKey] = useState(0);
+
   const [totalBooks, setTotalBooks] = useState(0);
   const [totalStudents, setTotalStudents] = useState(0);
   const [issuedBooks, setIssuedBooks] = useState(0);
   const [returnedBooks, setReturnedBooks] = useState(0);
-  const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
-    // Fetch total books
-    axios
-      .get("http://127.0.0.1:8000/api/books/")
-      .then((response) => {
-        setTotalBooks(response.data.length);
-      })
-      .catch((error) => console.log("Error fetching books:", error));
+  // Check existing login
+  // Check existing login
+useEffect(() => {
+  const token = localStorage.getItem("accessToken");
 
-    // Fetch total students
-    axios
-      .get("http://127.0.0.1:8000/api/students/")
-      .then((response) => {
-        setTotalStudents(response.data.length);
-      })
-      .catch((error) => console.log("Error fetching students:", error));
+  if (!token) return;
 
-    // Fetch issued and returned books
-    axios
-      .get("http://127.0.0.1:8000/api/issues/")
-      .then((response) => {
-        const issues = response.data;
+  api.get("profile/")
+    .then((response) => {
+      setUser(response.data);
+    })
+    .catch((error) => {
+      console.log("Profile error:", error);
 
-        setIssuedBooks(
-          issues.filter((issue) => issue.status === "Issued").length
-        );
-
-        setReturnedBooks(
-          issues.filter((issue) => issue.status === "Returned").length
-        );
-      })
-      .catch((error) => console.log("Error fetching issues:", error));
-  }, [refreshKey]);
-
-  const handleBookAdded = () => {
-    setRefreshKey((previousKey) => previousKey + 1);
-  };
-
-  const handleStudentAdded = () => {
-    setRefreshKey((previousKey) => previousKey + 1);
-  };
-
-  // Navigation scroll function
-  const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: "smooth",
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+    })
+    .finally(() => {
+      setAuthReady(true);
     });
+}, []);
+
+  // Load library information
+  useEffect(() => {
+    if (!authReady) return;
+
+    api.get("books/")
+      .then((response) => {
+        const books = response.data.results || response.data;
+        setTotalBooks(books.length);
+      })
+      .catch((error) => {
+        console.log("Books error:", error);
+      });
+
+    if (user?.is_admin) {
+      api.get("students/")
+        .then((response) => {
+          const students = response.data.results || response.data;
+          setTotalStudents(students.length);
+        })
+        .catch((error) => {
+          console.log("Students error:", error);
+        });
+    } 
+
+    if (user) {
+      api.get("issues/")
+        .then((response) => {
+          const issues = response.data.results || response.data;
+
+          setIssuedBooks(
+            issues.filter((item) => item.status === "Issued").length
+          );
+
+          setReturnedBooks(
+            issues.filter((item) => item.status === "Returned").length
+          );
+        })
+        .catch((error) => {
+          console.log("Issues error:", error);
+        });
+      }
+  }, [refreshKey, user, authReady]);
+
+  // Refresh dashboard data
+  const handleRefresh = () => {
+    setRefreshKey((previous) => previous + 1);
   };
+
+  // Login and load user profile
+  const handleLoginSuccess = async (access, refresh) => {
+    localStorage.setItem("accessToken", access);
+    localStorage.setItem("refreshToken", refresh);
+
+    try {
+      const response = await api.get("profile/");
+
+      setUser(response.data);
+      setAuthReady(true);
+
+      return true;
+    } catch (error) {
+      console.log("Profile error:", error);
+
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+
+      alert("Unable to load your profile. Please log in again.");
+
+      return false;
+    }
+  };
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+
+    setUser(null);
+    setIssuedBooks(0);
+    setReturnedBooks(0);
+    setTotalStudents(0);
+
+    navigate("/");
+  };
+
+  // Borrow a book
+  const handleBorrow = async (bookId) => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      await api.post("issue/", { book: bookId });
+
+      alert("Book borrowed successfully!");
+
+      handleRefresh();
+    } catch (error) {
+      console.log("Borrow error:", error.response?.data || error);
+
+      alert(
+        error.response?.data?.error ||
+        error.response?.data?.detail ||
+        "Unable to borrow this book."
+      );
+    }
+  };
+
+  if (!authReady) {
+    return <div className="container">Loading LibraryMS...</div>;
+  }
 
   return (
-    <div className="container">
-      <div className="dashboard">
+    <Routes>
+      {/* Home */}
+      <Route
+        path="/"
+        element={<Welcome />}
+      />
 
-        {/* Navigation Bar */}
-        <nav className="navbar">
-          <h2>LibraryMS</h2>
+      {/* Login */}
+      <Route
+        path="/login"
+        element={
+          user ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <LoginPage
+              onLoginSuccess={handleLoginSuccess}
+            />
+          )
+        }
+      />
 
-          <div className="nav-links">
-            <button onClick={() => scrollToSection("dashboard")}>
-              Dashboard
-            </button>
+      {/* Registration */}
+      <Route
+        path="/register"
+        element={
+          user ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <RegisterPage />
+          )
+        }
+      />
 
-            <button onClick={() => scrollToSection("books")}>
-              Books
-            </button>
+      {/* Public Catalogue */}
+      <Route
+        path="/catalogue"
+        element={
+          <Catalogue
+            user={user}
+            onBorrow={handleBorrow}
+            refreshKey={refreshKey}
+            onBookUpdated={handleRefresh}
+          />
+        }
+      />
 
-            <button onClick={() => scrollToSection("students")}>
-              Students
-            </button>
+      {/* Student My Books */}
+      <Route
+        path="/my-books"
+        element={
+          <ProtectedRoute
+            user={user}
+            authReady={authReady}
+          >
+            <MyBooks
+              user={user}
+              onLogout={handleLogout}
+              refreshKey={refreshKey}
+              onRefresh={handleRefresh}
+            />
+          </ProtectedRoute>
+        }
+      />
 
-            <button onClick={() => scrollToSection("issue")}>
-              Issue Book
-            </button>
+      {/* Admin and Student Dashboard */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute
+            user={user}
+            authReady={authReady}
+          >
+            <Dashboard
+              user={user}
+              onLogout={handleLogout}
+              refreshKey={refreshKey}
+              onRefresh={handleRefresh}
+              totalBooks={totalBooks}
+              totalStudents={totalStudents}
+              issuedBooks={issuedBooks}
+              returnedBooks={returnedBooks}
+            />
+          </ProtectedRoute>
+        }
+      />
 
-            <button onClick={() => scrollToSection("return")}>
-              Return Book
-            </button>
-          </div>
-        </nav>
+      {/* Registered Students - Admin Only */}
+      <Route
+        path="/students"
+        element={
+          <ProtectedRoute
+            user={user}
+            authReady={authReady}
+          >
+            {user?.is_admin ? (
+              <StudentsPage
+                refreshKey={refreshKey}
+                onRefresh={handleRefresh}
+                onLogout={handleLogout}
+                totalStudents={totalStudents}
+              />
+            ) : (
+              <Navigate to="/dashboard" replace />
+            )}
+          </ProtectedRoute>
+        }
+      />
 
-        {/* Header */}
-        <div className="header">
-          <h1>Library Management System</h1>
-          <p>Welcome to our Library Management System</p>
-        </div>
-
-        {/* Dashboard */}
-        <h2 id="dashboard">Dashboard</h2>
-
-        <div className="dashboard-cards">
-          <div className="dashboard-card books-card">
-            <h3>Total Books</h3>
-            <p>{totalBooks}</p>
-          </div>
-
-          <div className="dashboard-card students-card">
-            <h3>Total Students</h3>
-            <p>{totalStudents}</p>
-          </div>
-
-          <div className="dashboard-card issued-card">
-            <h3>Currently Issued</h3>
-            <p>{issuedBooks}</p>
-          </div>
-
-          <div className="dashboard-card returned-card">
-            <h3>Returned Books</h3>
-            <p>{returnedBooks}</p>
-          </div>
-        </div>
-
-        {/* Books Management */}
-        <AddBook onBookAdded={handleBookAdded} />
-
-        <Books
-          refreshKey={refreshKey}
-          onBookUpdated={handleBookAdded}
-        />
-
-        {/* Students Management */}
-        <AddStudent onStudentAdded={handleStudentAdded} />
-
-        <Students
-          refreshKey={refreshKey}
-          onStudentUpdated={handleStudentAdded}
-        />
-
-        {/* Issue Book */}
-        <IssueBook onBookIssued={handleBookAdded} />
-
-        {/* Return Book */}
-        <ReturnBook
-          refreshKey={refreshKey}
-          onBookReturned={handleBookAdded}
-        />
-
-      </div>
-    </div>
+      {/* Invalid URL */}
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
+    </Routes>
   );
 }
 
