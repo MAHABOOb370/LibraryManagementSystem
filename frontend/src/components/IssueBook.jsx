@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api";
+
 
 function IssueBook({ onBookIssued }) {
   const [students, setStudents] = useState([]);
@@ -13,8 +14,7 @@ function IssueBook({ onBookIssued }) {
 
   // Fetch students and books
   useEffect(() => {
-    axios
-      .get("http://127.0.0.1:8000/api/students/")
+    api.get("students/")
       .then((response) => {
         setStudents(response.data);
       })
@@ -22,8 +22,7 @@ function IssueBook({ onBookIssued }) {
         console.log("Error fetching students:", error);
       });
 
-    axios
-      .get("http://127.0.0.1:8000/api/books/")
+    api.get("books/")
       .then((response) => {
         setBooks(response.data);
       })
@@ -44,8 +43,7 @@ function IssueBook({ onBookIssued }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios
-      .post("http://127.0.0.1:8000/api/issue/", {
+    api.post("issue/", {
         student: Number(issueData.student),
         book: Number(issueData.book),
       })

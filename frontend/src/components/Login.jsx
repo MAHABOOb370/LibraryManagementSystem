@@ -2,6 +2,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+const API_BASE_URL = "https://libraryms-backend-92l7.onrender.com/api/";
+
 function Login({ onLoginSuccess, onShowRegister }) {
   const [credentials, setCredentials] = useState({
     email: "",
@@ -23,7 +25,7 @@ function Login({ onLoginSuccess, onShowRegister }) {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/login/",
+        `${API_BASE_URL}login/`,
         credentials
       );
 
