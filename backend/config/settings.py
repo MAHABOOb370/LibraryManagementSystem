@@ -16,6 +16,10 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+DB_SSL_CA = os.getenv("DB_SSL_CA")
+
+if DB_SSL_CA and not os.path.isabs(DB_SSL_CA):
+    DB_SSL_CA = str(BASE_DIR / DB_SSL_CA)
 load_dotenv(BASE_DIR / ".env")
 
 
@@ -78,16 +82,25 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': os.getenv("DB_NAME"),
         'USER': os.getenv("DB_USER"),
         'PASSWORD': os.getenv("DB_PASSWORD"),
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'HOST': os.getenv("DB_HOST", "localhost"),
+        'PORT': os.getenv("DB_PORT", "3306"),
+        'OPTIONS': {
+    'ssl': {
+        'ca': DB_SSL_CA,
+    },
+    'ssl_verify_cert': True,
+    'ssl_verify_identity': True,
+},
     }
 }
+
 
 
 # Password validation

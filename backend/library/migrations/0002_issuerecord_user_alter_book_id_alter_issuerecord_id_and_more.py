@@ -13,11 +13,31 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.SeparateDatabaseAndState(
+    database_operations=[
+        migrations.RunSQL(
+            sql="ALTER TABLE `library_issuerecord` ADD COLUMN `user_id` integer NULL;",
+            reverse_sql="ALTER TABLE `library_issuerecord` DROP COLUMN `user_id`;",
+        ),
+        migrations.RunSQL(
+            sql="ALTER TABLE `library_issuerecord` ADD CONSTRAINT `library_issuerecord_user_id_6fe1897f_fk_auth_user_id` FOREIGN KEY (`user_id`) REFERENCES `auth_user` (`id`);",
+            reverse_sql="ALTER TABLE `library_issuerecord` DROP FOREIGN KEY `library_issuerecord_user_id_6fe1897f_fk_auth_user_id`;",
+        ),
+    ],
+    state_operations=[
         migrations.AddField(
             model_name='issuerecord',
             name='user',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='library_issues', to=settings.AUTH_USER_MODEL),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='library_issues',
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
+    ],
+),
         migrations.AlterField(
             model_name='book',
             name='id',
