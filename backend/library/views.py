@@ -36,9 +36,11 @@ def book_list(request):
     if request.method == 'GET':
 
         if is_admin:
-            books = Book.objects.all()
+            books = Book.objects.all().order_by("id")
         else:
-            books = Book.objects.filter(is_active=True)
+            books = Book.objects.filter(
+                is_active=True
+            ).order_by("id")
 
         serializer = BookSerializer(books, many=True)
         return Response(serializer.data)
