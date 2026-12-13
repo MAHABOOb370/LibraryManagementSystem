@@ -226,3 +226,94 @@ GitHub: [MAHABOOb370](https://github.com/MAHABOOb370)
 ---
 
 **LibraryMS – Read, Learn and Grow.**
+
+<!-- BOOK-GALLERY-START -->
+## Book Cover Gallery
+
+A selection of the first 100 active books in the LibraryMS catalogue.
+
+<table>
+<tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8065615-M.jpg" width="100" alt="Clean Code"><br><strong>Clean Code</strong><br><sub>Robert C. Martin</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7318893-M.jpg" width="100" alt="The Clean Coder"><br><strong>The Clean Coder</strong><br><sub>Robert C. Martin</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8605114-M.jpg" width="100" alt="Clean Architecture"><br><strong>Clean Architecture</strong><br><sub>Robert C. Martin</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/13750918-M.jpg" width="100" alt="Design Patterns"><br><strong>Design Patterns</strong><br><sub>Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7087623-M.jpg" width="100" alt="Refactoring"><br><strong>Refactoring</strong><br><sub>Martin Fowler</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/461500-M.jpg" width="100" alt="Code Complete"><br><strong>Code Complete</strong><br><sub>Steve McConnell</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/245565-M.jpg" width="100" alt="The Algorithm Design Manual"><br><strong>The Algorithm Design Manual</strong><br><sub>Steven S. Skiena</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7276811-M.jpg" width="100" alt="Cracking the Coding Interview"><br><strong>Cracking the Coding Interview</strong><br><sub>Gayle Laakmann McDowell</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7082166-M.jpg" width="100" alt="Eloquent JavaScript"><br><strong>Eloquent JavaScript</strong><br><sub>Marijn Haverbeke</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12539693-M.jpg" width="100" alt="You Don't Know JS Yet"><br><strong>You Don't Know JS Yet</strong><br><sub>Kyle Simpson</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/1312568-M.jpg" width="100" alt="Learning Python"><br><strong>Learning Python</strong><br><sub>Mark Lutz</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8743408-M.jpg" width="100" alt="Fluent Python"><br><strong>Fluent Python</strong><br><sub>Luciano Ramalho</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8245395-M.jpg" width="100" alt="Python Crash Course"><br><strong>Python Crash Course</strong><br><sub>Eric Matthes</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7363640-M.jpg" width="100" alt="Automate the Boring Stuff with Python"><br><strong>Automate the Boring Stuff with Python</strong><br><sub>Al Sweigart</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7363706-M.jpg" width="100" alt="Effective Python"><br><strong>Effective Python</strong><br><sub>Brett Slatkin</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/15626024-M.jpg" width="100" alt="Python Cookbook"><br><strong>Python Cookbook</strong><br><sub>David Beazley and Brian K. Jones</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/11413084-M.jpg" width="100" alt="Django for APIs"><br><strong>Django for APIs</strong><br><sub>William S. Vincent</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9383710-M.jpg" width="100" alt="The Road to React"><br><strong>The Road to React</strong><br><sub>Robin Wieruch</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8763750-M.jpg" width="100" alt="CSS Secrets"><br><strong>CSS Secrets</strong><br><sub>Lea Verou</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8507957-M.jpg" width="100" alt="Java: The Complete Reference"><br><strong>Java: The Complete Reference</strong><br><sub>Herbert Schildt</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/1176573-M.jpg" width="100" alt="Effective Java"><br><strong>Effective Java</strong><br><sub>Joshua Bloch</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/136583-M.jpg" width="100" alt="The C++ Programming Language"><br><strong>The C++ Programming Language</strong><br><sub>Bjarne Stroustrup</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/193724-M.jpg" width="100" alt="Effective C++"><br><strong>Effective C++</strong><br><sub>Scott Meyers</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9264557-M.jpg" width="100" alt="SQL in 10 Minutes a Day"><br><strong>SQL in 10 Minutes a Day</strong><br><sub>Ben Forta</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8686154-M.jpg" width="100" alt="Learning SQL"><br><strong>Learning SQL</strong><br><sub>Alan Beaulieu</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8434671-M.jpg" width="100" alt="Designing Data-Intensive Applications"><br><strong>Designing Data-Intensive Applications</strong><br><sub>Martin Kleppmann</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9388208-M.jpg" width="100" alt="Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"><br><strong>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</strong><br><sub>Aurélien Géron</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/245089-M.jpg" width="100" alt="Pattern Recognition and Machine Learning"><br><strong>Pattern Recognition and Machine Learning</strong><br><sub>Christopher M. Bishop</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/10390246-M.jpg" width="100" alt="The Hundred-Page Machine Learning Book"><br><strong>The Hundred-Page Machine Learning Book</strong><br><sub>Andriy Burkov</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12672936-M.jpg" width="100" alt="Data Science from Scratch"><br><strong>Data Science from Scratch</strong><br><sub>Joel Grus</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7548132-M.jpg" width="100" alt="Python for Data Analysis"><br><strong>Python for Data Analysis</strong><br><sub>Wes McKinney</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7932707-M.jpg" width="100" alt="Storytelling with Data"><br><strong>Storytelling with Data</strong><br><sub>Cole Nussbaumer Knaflic</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/11556106-M.jpg" width="100" alt="The Alchemist"><br><strong>The Alchemist</strong><br><sub>Paulo Coelho</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14351077-M.jpg" width="100" alt="To Kill a Mockingbird"><br><strong>To Kill a Mockingbird</strong><br><sub>Harper Lee</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9267242-M.jpg" width="100" alt="1984"><br><strong>1984</strong><br><sub>George Orwell</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/11261770-M.jpg" width="100" alt="Animal Farm"><br><strong>Animal Farm</strong><br><sub>George Orwell</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14348537-M.jpg" width="100" alt="Pride and Prejudice"><br><strong>Pride and Prejudice</strong><br><sub>Jane Austen</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9278292-M.jpg" width="100" alt="Sense and Sensibility"><br><strong>Sense and Sensibility</strong><br><sub>Jane Austen</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9278312-M.jpg" width="100" alt="Emma"><br><strong>Emma</strong><br><sub>Jane Austen</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/13322313-M.jpg" width="100" alt="Great Expectations"><br><strong>Great Expectations</strong><br><sub>Charles Dickens</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/13301713-M.jpg" width="100" alt="A Tale of Two Cities"><br><strong>A Tale of Two Cities</strong><br><sub>Charles Dickens</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/13300802-M.jpg" width="100" alt="Oliver Twist"><br><strong>Oliver Twist</strong><br><sub>Charles Dickens</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/1048892-M.jpg" width="100" alt="David Copperfield"><br><strong>David Copperfield</strong><br><sub>Charles Dickens</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/10590366-M.jpg" width="100" alt="The Great Gatsby"><br><strong>The Great Gatsby</strong><br><sub>F. Scott Fitzgerald</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/9273490-M.jpg" width="100" alt="The Catcher in the Rye"><br><strong>The Catcher in the Rye</strong><br><sub>J. D. Salinger</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/463307-M.jpg" width="100" alt="The Old Man and the Sea"><br><strong>The Old Man and the Sea</strong><br><sub>Ernest Hemingway</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/2560810-M.jpg" width="100" alt="For Whom the Bell Tolls"><br><strong>For Whom the Bell Tolls</strong><br><sub>Ernest Hemingway</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12715902-M.jpg" width="100" alt="The Grapes of Wrath"><br><strong>The Grapes of Wrath</strong><br><sub>John Steinbeck</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14319003-M.jpg" width="100" alt="Of Mice and Men"><br><strong>Of Mice and Men</strong><br><sub>John Steinbeck</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/11386937-M.jpg" width="100" alt="East of Eden"><br><strong>East of Eden</strong><br><sub>John Steinbeck</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12043351-M.jpg" width="100" alt="The Adventures of Tom Sawyer"><br><strong>The Adventures of Tom Sawyer</strong><br><sub>Mark Twain</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8157718-M.jpg" width="100" alt="Adventures of Huckleberry Finn"><br><strong>Adventures of Huckleberry Finn</strong><br><sub>Mark Twain</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8851690-M.jpg" width="100" alt="The Count of Monte Cristo"><br><strong>The Count of Monte Cristo</strong><br><sub>Alexandre Dumas</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14564075-M.jpg" width="100" alt="The Three Musketeers"><br><strong>The Three Musketeers</strong><br><sub>Alexandre Dumas</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12721865-M.jpg" width="100" alt="Les Misérables"><br><strong>Les Misérables</strong><br><sub>Victor Hugo</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/15183762-M.jpg" width="100" alt="Crime and Punishment"><br><strong>Crime and Punishment</strong><br><sub>Fyodor Dostoevsky</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/12621906-M.jpg" width="100" alt="War and Peace"><br><strong>War and Peace</strong><br><sub>Leo Tolstoy</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/15310602-M.jpg" width="100" alt="Anna Karenina"><br><strong>Anna Karenina</strong><br><sub>Leo Tolstoy</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14846827-M.jpg" width="100" alt="The Kite Runner"><br><strong>The Kite Runner</strong><br><sub>Khaled Hosseini</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8579790-M.jpg" width="100" alt="A Thousand Splendid Suns"><br><strong>A Thousand Splendid Suns</strong><br><sub>Khaled Hosseini</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/7258558-M.jpg" width="100" alt="And the Mountains Echoed"><br><strong>And the Mountains Echoed</strong><br><sub>Khaled Hosseini</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/15267110-M.jpg" width="100" alt="The Book Thief"><br><strong>The Book Thief</strong><br><sub>Markus Zusak</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8314147-M.jpg" width="100" alt="The Nightingale"><br><strong>The Nightingale</strong><br><sub>Kristin Hannah</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/14559680-M.jpg" width="100" alt="All the Light We Cannot See"><br><strong>All the Light We Cannot See</strong><br><sub>Anthony Doerr</sub></td>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/10313767-M.jpg" width="100" alt="The Midnight Library"><br><strong>The Midnight Library</strong><br><sub>Matt Haig</sub></td>
+</tr><tr>
+<td width="20%" align="center"><img src="https://covers.openlibrary.org/b/id/8354226-M.jpg" width="100" alt="The Seven Husbands of Evelyn Hugo"><br><strong>The Seven Husbands of Evelyn Hugo</strong><br><sub>Taylor Jenkins Reid</sub></td>
+</tr>
+</table>
+
+<!-- BOOK-GALLERY-END -->
