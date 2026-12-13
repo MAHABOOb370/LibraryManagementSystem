@@ -1,7 +1,113 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../api";
 import "./Books.css";
+
+// Search Google Books for a matching cover
+async function findGoogleCover(book) {
+  try {
+    const query =
+      `intitle:"${book.title}"` +
+      (book.author ? ` inauthor:"${book.author}"` : "");
+
+    const googleUrl =
+      "https://www.googleapis.com/books/v1/volumes?" +
+      new URLSearchParams({
+        q: query,
+        maxResults: "5",
+      });
+
+    const response = await fetch(googleUrl);
+
+    if (!response.ok) return null;
+
+    const data = await response.json();
+
+    for (const item of data.items || []) {
+      const info = item.volumeInfo || {};
+
+      const resultTitle = (info.title || "").toLowerCase();
+      const resultAuthors = (info.authors || [])
+        .join(" ")
+        .toLowerCase();
+
+      const titleMatches = resultTitle.includes(
+        book.title.toLowerCase()
+      );
+
+      const authorMatches =
+        !book.author ||
+        resultAuthors.includes(book.author.toLowerCase());
+
+      if (titleMatches && authorMatches) {
+        const links = info.imageLinks || {};
+
+        const image =
+          links.thumbnail || links.smallThumbnail;
+
+        if (image) {
+          return image.replace("http://", "https://");
+        }
+      }
+    }
+  } catch (error) {
+    console.log("Google Books unavailable:", book.title);
+  }
+
+  return null;
+}
+
+// Search Open Library if Google Books has no cover
+async function findOpenLibraryCover(book) {
+  try {
+    const params = new URLSearchParams({
+      title: book.title,
+      limit: "5",
+      fields: "title,author_name,cover_i",
+    });
+
+    if (book.author) {
+      params.set("author", book.author);
+    }
+
+    const url =
+      `https://openlibrary.org/search.json?${params}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) return null;
+
+    const data = await response.json();
+
+    for (const result of data.docs || []) {
+      const resultTitle = (result.title || "").toLowerCase();
+
+      const authors = (result.author_name || [])
+        .map((name) => name.toLowerCase());
+
+      const titleMatches = resultTitle.includes(
+        book.title.toLowerCase()
+      );
+
+      const authorMatches =
+        !book.author ||
+        authors.some((name) =>
+          name.includes(book.author.toLowerCase())
+        );
+
+      if (titleMatches && authorMatches && result.cover_i) {
+        return (
+          `https://covers.openlibrary.org/b/id/` +
+          `${result.cover_i}-M.jpg`
+        );
+      }
+    }
+  } catch (error) {
+    console.log("Open Library unavailable:", book.title);
+  }
+
+  return null;
+}
 
 function Books({
   refreshKey,
@@ -16,20 +122,80 @@ function Books({
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [bookCovers, setBookCovers] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
+  const [coversLoaded, setCoversLoaded] = useState(false);
+  const [coverRetryKey, setCoverRetryKey] = useState(0);
+
+  // Prevent repeated searches for the same book
+  const attemptedCoverIds = useRef(new Set());
+  const savedCoverIds = useRef(new Set());
 
   const booksPerPage = 8;
 
   // Fetch books from Django API
   useEffect(() => {
+    let cancelled = false;
+
     api.get("books/")
       .then((response) => {
+        if (cancelled) return;
+
         const data = response.data;
-        setBooks(Array.isArray(data) ? data : data.results || []);
+
+        setBooks(
+          Array.isArray(data) ? data : data.results || []
+        );
       })
       .catch((error) => {
         console.log("Error fetching books:", error);
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, [refreshKey]);
+
+  // Load saved book covers from the local JSON file
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSavedCovers = async () => {
+      try {
+        const response = await fetch("/book-covers.json");
+
+        if (!response.ok) {
+          throw new Error("Unable to load saved covers");
+        }
+
+        const savedCovers = await response.json();
+
+        if (cancelled) return;
+
+        const coverMap = {};
+
+        savedCovers.forEach((item) => {
+          coverMap[item.id] = item.cover_url;
+          savedCoverIds.current.add(item.id);
+        });
+
+        setBookCovers((previous) => ({
+          ...previous,
+          ...coverMap,
+        }));
+      } catch (error) {
+        console.log("Saved covers unavailable:", error);
+      } finally {
+        if (!cancelled) {
+          setCoversLoaded(true);
+        }
+      }
+    };
+
+    loadSavedCovers();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Get unique categories dynamically
   const categories = [
@@ -39,73 +205,6 @@ function Books({
         .filter(Boolean)
     ),
   ].sort((a, b) => a.localeCompare(b));
-
-  // Find book covers using Google Books and Open Library
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadCovers = async () => {
-      for (const book of books) {
-        if (bookCovers[book.id]) continue;
-
-        let image = null;
-
-        try {
-          const googleUrl =
-            `https://www.googleapis.com/books/v1/volumes?q=` +
-            `intitle:${encodeURIComponent(book.title)}+` +
-            `inauthor:${encodeURIComponent(book.author)}&maxResults=1`;
-
-          const googleResponse = await fetch(googleUrl);
-          const googleData = await googleResponse.json();
-
-          image =
-            googleData.items?.[0]?.volumeInfo?.imageLinks?.thumbnail ||
-            googleData.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail;
-
-          if (image) {
-            image = image.replace("http://", "https://");
-          }
-        } catch {
-          console.log("Google Books cover unavailable:", book.title);
-        }
-
-        if (!image) {
-          try {
-            const openLibraryUrl =
-              `https://openlibrary.org/search.json?title=` +
-              `${encodeURIComponent(book.title)}&author=` +
-              `${encodeURIComponent(book.author)}&limit=1&fields=cover_i`;
-
-            const response = await fetch(openLibraryUrl);
-            const data = await response.json();
-
-            const coverId = data.docs?.[0]?.cover_i;
-
-            if (coverId) {
-              image =
-                `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`;
-            }
-          } catch {
-            console.log("Open Library cover unavailable:", book.title);
-          }
-        }
-
-        if (image && !cancelled) {
-          setBookCovers((previous) => ({
-            ...previous,
-            [book.id]: image,
-          }));
-        }
-      }
-    };
-
-    loadCovers();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [books, bookCovers]);
 
   // Edit book
   const handleEdit = (book) => {
@@ -200,19 +299,93 @@ function Books({
   });
 
   // Pagination calculations
-  const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
+  const totalPages = Math.ceil(
+    filteredBooks.length / booksPerPage
+  );
 
   const safeCurrentPage = Math.min(
     currentPage,
     Math.max(totalPages, 1)
   );
 
-  const startIndex = (safeCurrentPage - 1) * booksPerPage;
+  const startIndex =
+    (safeCurrentPage - 1) * booksPerPage;
 
   const currentBooks = filteredBooks.slice(
     startIndex,
     startIndex + booksPerPage
   );
+
+  // Search for missing covers only on the current page
+  const visibleBookIds = currentBooks
+    .map((book) => book.id)
+    .join(",");
+
+  useEffect(() => {
+    if (!coversLoaded) return;
+
+    let cancelled = false;
+
+    const loadMissingCovers = async () => {
+      for (const book of currentBooks) {
+        const id = book.id;
+
+        if (cancelled) break;
+
+        if (bookCovers[id]) continue;
+
+        if (attemptedCoverIds.current.has(id)) continue;
+
+        attemptedCoverIds.current.add(id);
+
+        let image = await findGoogleCover(book);
+
+        if (!image && !cancelled) {
+          image = await findOpenLibraryCover(book);
+        }
+
+        if (cancelled) {
+          attemptedCoverIds.current.delete(id);
+          break;
+        }
+
+        if (image) {
+          setBookCovers((previous) => ({
+            ...previous,
+            [id]: image,
+          }));
+        }
+      }
+    };
+
+    loadMissingCovers();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    visibleBookIds,
+    coversLoaded,
+    coverRetryKey,
+  ]);
+
+  // Handle a failed saved image and try another source
+  const handleCoverError = (book) => {
+    const id = book.id;
+
+    if (savedCoverIds.current.has(id)) {
+      savedCoverIds.current.delete(id);
+      attemptedCoverIds.current.delete(id);
+    }
+
+    setBookCovers((previous) => {
+      const updated = { ...previous };
+      delete updated[id];
+      return updated;
+    });
+
+    setCoverRetryKey((previous) => previous + 1);
+  };
 
   return (
     <div className="books-section" id="books">
@@ -316,13 +489,7 @@ function Books({
                     src={bookCovers[book.id]}
                     alt={book.title}
                     loading="lazy"
-                    onError={() => {
-                      setBookCovers((previous) => {
-                        const updated = { ...previous };
-                        delete updated[book.id];
-                        return updated;
-                      });
-                    }}
+                    onError={() => handleCoverError(book)}
                   />
                 ) : (
                   <div className="cover-placeholder">
@@ -427,7 +594,10 @@ function Books({
       <p className="books-page-info">
         Showing {filteredBooks.length === 0 ? 0 : startIndex + 1}
         {" - "}
-        {Math.min(startIndex + booksPerPage, filteredBooks.length)}
+        {Math.min(
+          startIndex + booksPerPage,
+          filteredBooks.length
+        )}
         {" of "}
         {filteredBooks.length} books
       </p>

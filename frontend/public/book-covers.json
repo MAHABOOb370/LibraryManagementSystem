@@ -1,0 +1,398 @@
+﻿[
+    {
+        "id":  30005,
+        "title":  "Clean Code",
+        "author":  "Robert C. Martin",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8065615-M.jpg"
+    },
+    {
+        "id":  30006,
+        "title":  "The Clean Coder",
+        "author":  "Robert C. Martin",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7318893-M.jpg"
+    },
+    {
+        "id":  30007,
+        "title":  "Clean Architecture",
+        "author":  "Robert C. Martin",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8605114-M.jpg"
+    },
+    {
+        "id":  30008,
+        "title":  "Design Patterns",
+        "author":  "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+        "cover_url":  "https://covers.openlibrary.org/b/id/13750918-M.jpg"
+    },
+    {
+        "id":  30009,
+        "title":  "Refactoring",
+        "author":  "Martin Fowler",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7087623-M.jpg"
+    },
+    {
+        "id":  30011,
+        "title":  "Code Complete",
+        "author":  "Steve McConnell",
+        "cover_url":  "https://covers.openlibrary.org/b/id/461500-M.jpg"
+    },
+    {
+        "id":  30013,
+        "title":  "The Algorithm Design Manual",
+        "author":  "Steven S. Skiena",
+        "cover_url":  "https://covers.openlibrary.org/b/id/245565-M.jpg"
+    },
+    {
+        "id":  30015,
+        "title":  "Cracking the Coding Interview",
+        "author":  "Gayle Laakmann McDowell",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7276811-M.jpg"
+    },
+    {
+        "id":  30017,
+        "title":  "Eloquent JavaScript",
+        "author":  "Marijn Haverbeke",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7082166-M.jpg"
+    },
+    {
+        "id":  30018,
+        "title":  "You Don\u0027t Know JS Yet",
+        "author":  "Kyle Simpson",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12539693-M.jpg"
+    },
+    {
+        "id":  30020,
+        "title":  "Learning Python",
+        "author":  "Mark Lutz",
+        "cover_url":  "https://covers.openlibrary.org/b/id/1312568-M.jpg"
+    },
+    {
+        "id":  30021,
+        "title":  "Fluent Python",
+        "author":  "Luciano Ramalho",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8743408-M.jpg"
+    },
+    {
+        "id":  30022,
+        "title":  "Python Crash Course",
+        "author":  "Eric Matthes",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8245395-M.jpg"
+    },
+    {
+        "id":  30023,
+        "title":  "Automate the Boring Stuff with Python",
+        "author":  "Al Sweigart",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7363640-M.jpg"
+    },
+    {
+        "id":  30024,
+        "title":  "Effective Python",
+        "author":  "Brett Slatkin",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7363706-M.jpg"
+    },
+    {
+        "id":  30025,
+        "title":  "Python Cookbook",
+        "author":  "David Beazley and Brian K. Jones",
+        "cover_url":  "https://covers.openlibrary.org/b/id/15626024-M.jpg"
+    },
+    {
+        "id":  30026,
+        "title":  "Django for APIs",
+        "author":  "William S. Vincent",
+        "cover_url":  "https://covers.openlibrary.org/b/id/11413084-M.jpg"
+    },
+    {
+        "id":  30029,
+        "title":  "The Road to React",
+        "author":  "Robin Wieruch",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9383710-M.jpg"
+    },
+    {
+        "id":  30034,
+        "title":  "CSS Secrets",
+        "author":  "Lea Verou",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8763750-M.jpg"
+    },
+    {
+        "id":  30035,
+        "title":  "Java: The Complete Reference",
+        "author":  "Herbert Schildt",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8507957-M.jpg"
+    },
+    {
+        "id":  30036,
+        "title":  "Effective Java",
+        "author":  "Joshua Bloch",
+        "cover_url":  "https://covers.openlibrary.org/b/id/1176573-M.jpg"
+    },
+    {
+        "id":  30039,
+        "title":  "The C++ Programming Language",
+        "author":  "Bjarne Stroustrup",
+        "cover_url":  "https://covers.openlibrary.org/b/id/136583-M.jpg"
+    },
+    {
+        "id":  30040,
+        "title":  "Effective C++",
+        "author":  "Scott Meyers",
+        "cover_url":  "https://covers.openlibrary.org/b/id/193724-M.jpg"
+    },
+    {
+        "id":  30045,
+        "title":  "SQL in 10 Minutes a Day",
+        "author":  "Ben Forta",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9264557-M.jpg"
+    },
+    {
+        "id":  30046,
+        "title":  "Learning SQL",
+        "author":  "Alan Beaulieu",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8686154-M.jpg"
+    },
+    {
+        "id":  30047,
+        "title":  "Designing Data-Intensive Applications",
+        "author":  "Martin Kleppmann",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8434671-M.jpg"
+    },
+    {
+        "id":  30059,
+        "title":  "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+        "author":  "Aurélien Géron",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9388208-M.jpg"
+    },
+    {
+        "id":  30060,
+        "title":  "Pattern Recognition and Machine Learning",
+        "author":  "Christopher M. Bishop",
+        "cover_url":  "https://covers.openlibrary.org/b/id/245089-M.jpg"
+    },
+    {
+        "id":  30061,
+        "title":  "The Hundred-Page Machine Learning Book",
+        "author":  "Andriy Burkov",
+        "cover_url":  "https://covers.openlibrary.org/b/id/10390246-M.jpg"
+    },
+    {
+        "id":  30062,
+        "title":  "Data Science from Scratch",
+        "author":  "Joel Grus",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12672936-M.jpg"
+    },
+    {
+        "id":  30063,
+        "title":  "Python for Data Analysis",
+        "author":  "Wes McKinney",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7548132-M.jpg"
+    },
+    {
+        "id":  30064,
+        "title":  "Storytelling with Data",
+        "author":  "Cole Nussbaumer Knaflic",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7932707-M.jpg"
+    },
+    {
+        "id":  30065,
+        "title":  "The Alchemist",
+        "author":  "Paulo Coelho",
+        "cover_url":  "https://covers.openlibrary.org/b/id/11556106-M.jpg"
+    },
+    {
+        "id":  30066,
+        "title":  "To Kill a Mockingbird",
+        "author":  "Harper Lee",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14351077-M.jpg"
+    },
+    {
+        "id":  30067,
+        "title":  "1984",
+        "author":  "George Orwell",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9267242-M.jpg"
+    },
+    {
+        "id":  30068,
+        "title":  "Animal Farm",
+        "author":  "George Orwell",
+        "cover_url":  "https://covers.openlibrary.org/b/id/11261770-M.jpg"
+    },
+    {
+        "id":  30069,
+        "title":  "Pride and Prejudice",
+        "author":  "Jane Austen",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14348537-M.jpg"
+    },
+    {
+        "id":  30070,
+        "title":  "Sense and Sensibility",
+        "author":  "Jane Austen",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9278292-M.jpg"
+    },
+    {
+        "id":  30071,
+        "title":  "Emma",
+        "author":  "Jane Austen",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9278312-M.jpg"
+    },
+    {
+        "id":  30074,
+        "title":  "Great Expectations",
+        "author":  "Charles Dickens",
+        "cover_url":  "https://covers.openlibrary.org/b/id/13322313-M.jpg"
+    },
+    {
+        "id":  30075,
+        "title":  "A Tale of Two Cities",
+        "author":  "Charles Dickens",
+        "cover_url":  "https://covers.openlibrary.org/b/id/13301713-M.jpg"
+    },
+    {
+        "id":  30076,
+        "title":  "Oliver Twist",
+        "author":  "Charles Dickens",
+        "cover_url":  "https://covers.openlibrary.org/b/id/13300802-M.jpg"
+    },
+    {
+        "id":  30077,
+        "title":  "David Copperfield",
+        "author":  "Charles Dickens",
+        "cover_url":  "https://covers.openlibrary.org/b/id/1048892-M.jpg"
+    },
+    {
+        "id":  30078,
+        "title":  "The Great Gatsby",
+        "author":  "F. Scott Fitzgerald",
+        "cover_url":  "https://covers.openlibrary.org/b/id/10590366-M.jpg"
+    },
+    {
+        "id":  30079,
+        "title":  "The Catcher in the Rye",
+        "author":  "J. D. Salinger",
+        "cover_url":  "https://covers.openlibrary.org/b/id/9273490-M.jpg"
+    },
+    {
+        "id":  30080,
+        "title":  "The Old Man and the Sea",
+        "author":  "Ernest Hemingway",
+        "cover_url":  "https://covers.openlibrary.org/b/id/463307-M.jpg"
+    },
+    {
+        "id":  30081,
+        "title":  "For Whom the Bell Tolls",
+        "author":  "Ernest Hemingway",
+        "cover_url":  "https://covers.openlibrary.org/b/id/2560810-M.jpg"
+    },
+    {
+        "id":  30082,
+        "title":  "The Grapes of Wrath",
+        "author":  "John Steinbeck",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12715902-M.jpg"
+    },
+    {
+        "id":  30083,
+        "title":  "Of Mice and Men",
+        "author":  "John Steinbeck",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14319003-M.jpg"
+    },
+    {
+        "id":  30084,
+        "title":  "East of Eden",
+        "author":  "John Steinbeck",
+        "cover_url":  "https://covers.openlibrary.org/b/id/11386937-M.jpg"
+    },
+    {
+        "id":  30086,
+        "title":  "The Adventures of Tom Sawyer",
+        "author":  "Mark Twain",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12043351-M.jpg"
+    },
+    {
+        "id":  30087,
+        "title":  "Adventures of Huckleberry Finn",
+        "author":  "Mark Twain",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8157718-M.jpg"
+    },
+    {
+        "id":  30088,
+        "title":  "The Count of Monte Cristo",
+        "author":  "Alexandre Dumas",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8851690-M.jpg"
+    },
+    {
+        "id":  30089,
+        "title":  "The Three Musketeers",
+        "author":  "Alexandre Dumas",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14564075-M.jpg"
+    },
+    {
+        "id":  30090,
+        "title":  "Les Misérables",
+        "author":  "Victor Hugo",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12721865-M.jpg"
+    },
+    {
+        "id":  30092,
+        "title":  "Crime and Punishment",
+        "author":  "Fyodor Dostoevsky",
+        "cover_url":  "https://covers.openlibrary.org/b/id/15183762-M.jpg"
+    },
+    {
+        "id":  30094,
+        "title":  "War and Peace",
+        "author":  "Leo Tolstoy",
+        "cover_url":  "https://covers.openlibrary.org/b/id/12621906-M.jpg"
+    },
+    {
+        "id":  30095,
+        "title":  "Anna Karenina",
+        "author":  "Leo Tolstoy",
+        "cover_url":  "https://covers.openlibrary.org/b/id/15310602-M.jpg"
+    },
+    {
+        "id":  30096,
+        "title":  "The Kite Runner",
+        "author":  "Khaled Hosseini",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14846827-M.jpg"
+    },
+    {
+        "id":  30097,
+        "title":  "A Thousand Splendid Suns",
+        "author":  "Khaled Hosseini",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8579790-M.jpg"
+    },
+    {
+        "id":  30098,
+        "title":  "And the Mountains Echoed",
+        "author":  "Khaled Hosseini",
+        "cover_url":  "https://covers.openlibrary.org/b/id/7258558-M.jpg"
+    },
+    {
+        "id":  30099,
+        "title":  "The Book Thief",
+        "author":  "Markus Zusak",
+        "cover_url":  "https://covers.openlibrary.org/b/id/15267110-M.jpg"
+    },
+    {
+        "id":  30100,
+        "title":  "The Nightingale",
+        "author":  "Kristin Hannah",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8314147-M.jpg"
+    },
+    {
+        "id":  30101,
+        "title":  "All the Light We Cannot See",
+        "author":  "Anthony Doerr",
+        "cover_url":  "https://covers.openlibrary.org/b/id/14559680-M.jpg"
+    },
+    {
+        "id":  30102,
+        "title":  "The Midnight Library",
+        "author":  "Matt Haig",
+        "cover_url":  "https://covers.openlibrary.org/b/id/10313767-M.jpg"
+    },
+    {
+        "id":  30103,
+        "title":  "The Seven Husbands of Evelyn Hugo",
+        "author":  "Taylor Jenkins Reid",
+        "cover_url":  "https://covers.openlibrary.org/b/id/8354226-M.jpg"
+    }
+]
